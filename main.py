@@ -43,6 +43,11 @@ def main():
         
         updatable.update(dt)
         
+        for asteroid in asteroids:
+            if(player.collisions(asteroid)):
+                print("Game Over")
+                return
+        
         for sprite in drawable:
             sprite.draw(screen)
         
