@@ -50,6 +50,12 @@ def main():
                 print("Game Over!")
                 return
         
+        for asteroid in asteroids:
+            for bullet in bullets:
+                if(asteroid.collisions(bullet)):
+                    asteroid.split()
+                    bullet.kill()
+        
         for sprite in drawable:
             sprite.draw(screen)
         
